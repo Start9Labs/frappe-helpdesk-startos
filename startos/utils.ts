@@ -24,14 +24,14 @@ export const dbDir = '/var/lib/mysql'
 export const frappeOwner = '1000:0'
 
 export const sitesMount = sdk.Mounts.of().mountVolume({
-  volumeId: 'sites',
+  volume: sdk.volumes.sites,
   subpath: null,
   mountpoint: sitesDir,
   readonly: false,
 })
 
 export const dbMount = sdk.Mounts.of().mountVolume({
-  volumeId: 'db',
+  volume: sdk.volumes.db,
   subpath: null,
   mountpoint: dbDir,
   readonly: false,
@@ -48,7 +48,7 @@ export const getSeedSub = (effects: T.Effects, name: string) =>
     effects,
     { imageId: 'helpdesk' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'sites',
+      volume: sdk.volumes.sites,
       subpath: null,
       mountpoint: seedMountpoint,
       readonly: false,
@@ -143,23 +143,18 @@ export const configuratorScript = (primaryOrigin: string | null) =>
 
 type Sub = Awaited<ReturnType<typeof sdk.SubContainer.of>>
 
-export const redisReady = (sub: Sub, port: number) => async () => {
-  const res = await sub.exec(['redis-cli', '-p', String(port), 'ping'])
+const execReady = (sub: Sub, argv: string[]) => async (abort: AbortSignal) => {
+  const res = await sub.exec(argv, { abort })
   return res.exitCode === 0
     ? { result: 'success' as const, message: null }
     : { result: 'starting' as const, message: null }
 }
 
-export const mariadbReady = (sub: Sub) => async () => {
-  const res = await sub.exec([
-    'healthcheck.sh',
-    '--connect',
-    '--innodb_initialized',
-  ])
-  return res.exitCode === 0
-    ? { result: 'success' as const, message: null }
-    : { result: 'starting' as const, message: null }
-}
+export const redisReady = (sub: Sub, port: number) =>
+  execReady(sub, ['redis-cli', '-p', String(port), 'ping'])
+
+export const mariadbReady = (sub: Sub) =>
+  execReady(sub, ['healthcheck.sh', '--connect', '--innodb_initialized'])
 
 // Pinned; bench would otherwise generate a random database name per site.
 export const dbName = 'helpdesk'
