@@ -1,6 +1,6 @@
-FROM frappe/build:version-16@sha256:12f45fb0569d05034d1a272cd51cb47747a01d898ec266f3334348a0b9d48345 AS builder
+FROM frappe/build:version-16@sha256:16ece01899044bb82adb673faa207789f3d198fd2fa4dec45ac0e639845e92f1 AS builder
 
-ARG FRAPPE_COMMIT=042b58972f7c9292cbf629e4fbac336d29391195
+ARG FRAPPE_COMMIT=314dec450f578db4f4cd1987b152563648b32010
 ARG TELEPHONY_COMMIT=99c0c3b2cbd70246ed33295ebe8548e2ddded17d
 ARG HELPDESK_COMMIT=937f42f453c59e0ab4267360a50b687f6d5b3f45
 
@@ -34,7 +34,7 @@ RUN bench init \
   && echo "{}" > sites/common_site_config.json \
   && find apps -mindepth 1 -path "*/.git" | xargs rm -fr
 
-FROM frappe/base:version-16@sha256:1ccd723d4358fc9f815f5af449a58d627cc87e2291e8198d56d569cff3122e68 AS backend
+FROM frappe/base:version-16@sha256:0d44d18b0045b77bd11e8034be36cee96bf8a18e1a9285121bc2848edc34a58f AS backend
 
 USER frappe
 
