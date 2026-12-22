@@ -71,6 +71,10 @@ those needs).
 All subcontainers share one network namespace and reach each other over `127.0.0.1`, so no two
 may bind the same port.
 
+`frontend` takes the client address from `X-Forwarded-For` only on connections from the StartOS
+host (`sdk.getOsIp`), the HTTP proxy that sets it. Frappe's login lockouts, rate limits and
+per-user _Restrict IP_ therefore see the real client address.
+
 ## Volume and Data Layout
 
 Three volumes. StartOS stops the service for the duration of a backup, so the database's data
