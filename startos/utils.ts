@@ -112,11 +112,12 @@ export const getMariadbEnv = (rootPassword: string) => ({
   MARIADB_AUTO_UPGRADE: '1',
 })
 
-export const getFrontendEnv = () => ({
+export const getFrontendEnv = (startOsProxyIp: string) => ({
   BACKEND: `127.0.0.1:${backendPort}`,
   SOCKETIO: `127.0.0.1:${socketioPort}`,
   FRAPPE_SITE_NAME_HEADER: siteName,
-  UPSTREAM_REAL_IP_ADDRESS: '127.0.0.1',
+  // Only the StartOS HTTP proxy supplies trusted client addresses.
+  UPSTREAM_REAL_IP_ADDRESS: startOsProxyIp,
   UPSTREAM_REAL_IP_HEADER: 'X-Forwarded-For',
   UPSTREAM_REAL_IP_RECURSIVE: 'off',
   PROXY_READ_TIMEOUT: '120',

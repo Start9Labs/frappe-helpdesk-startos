@@ -39,7 +39,8 @@ The application image is **built by this package from its own `Dockerfile`**, no
 registry. It follows upstream's own layered recipe — `bench init` against `frappe/build`, the
 resulting bench copied onto `frappe/base`. Both images are pinned by digest, and the Frappe
 framework, the Helpdesk app and `telephony` (which Helpdesk requires) by commit, so a rebuild of
-the same package version builds the same sources. Asset compilation uses `bench build --force` to
+the same package version builds the same sources. `patches/helpdesk/` carries upstream Helpdesk
+fixes that its pinned release lacks. Asset compilation uses `bench build --force` to
 install Frappe's frontend toolchain and build Helpdesk's Studio customer portal even when cached
 Frappe assets are available. The package builds its own image for both supported architectures and
 bakes in the NLTK corpora that knowledge-base keyword extraction would otherwise download from the
@@ -70,6 +71,10 @@ those needs).
 
 All subcontainers share one network namespace and reach each other over `127.0.0.1`, so no two
 may bind the same port.
+
+`frontend` takes the client address from `X-Forwarded-For` only on connections from the StartOS
+host (`sdk.getOsIp`), the HTTP proxy that sets it. Frappe's login lockouts, rate limits and
+per-user _Restrict IP_ therefore see the real client address.
 
 ## Volume and Data Layout
 

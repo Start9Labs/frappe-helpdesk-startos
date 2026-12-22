@@ -174,7 +174,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         subcontainer: frontendSub,
         exec: {
           command: ['nginx-entrypoint.sh'],
-          env: getFrontendEnv(),
+          env: getFrontendEnv(await sdk.getOsIp(effects)),
         },
         ready: {
           display: i18n('Web Interface'),

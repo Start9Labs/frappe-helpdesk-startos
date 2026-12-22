@@ -1,0 +1,14 @@
+From 18c3b6e04 (https://github.com/frappe/helpdesk/commit/18c3b6e04), its application change only.
+
+--- a/studio/helpdesk/components/ticket/PortalEmailContent.vue
++++ b/studio/helpdesk/components/ticket/PortalEmailContent.vue
+@@ -28,8 +28,8 @@
+ <script setup lang="ts">
+ import { computed, onBeforeUnmount, ref, watch } from "vue";
+ import { __ } from "@helpdesk/shared/translation";
++import { applyCssToIframe } from "@framework/ui/components/ActivityTimeline/emailCss";
+ import {
+-  applyCssToIframe,
+   stripEmailColors,
+   useDataTheme,
+ } from "@framework/ui/components/ActivityTimeline/utils";
