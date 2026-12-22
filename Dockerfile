@@ -16,6 +16,12 @@ RUN set -e; \
       git -C "$src" checkout -q -b pinned FETCH_HEAD; \
     done
 
+# bench clones the `pinned` branch, so a patch reaches the build only once committed to it.
+COPY --chown=frappe:0 patches/helpdesk /opt/frappe/patches/helpdesk
+RUN cd /home/frappe/src/helpdesk \
+  && git apply --index /opt/frappe/patches/helpdesk/*.patch \
+  && git -c user.name=StartOS -c user.email=startos@localhost commit -qm patches
+
 COPY --chown=frappe:0 apps.json /opt/frappe/apps.json
 
 # Cached Frappe assets omit the frontend dependencies required by Helpdesk's Studio portal.

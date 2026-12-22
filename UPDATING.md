@@ -65,3 +65,10 @@ re-reviewed alongside Helpdesk.
 
    Moving to a new framework major changes the tag on both `FROM` lines too; confirm both images
    publish it for both supported architectures first.
+
+5. **`patches/helpdesk/`** — each patch names the upstream commit it comes from. Drop one once the
+   selected Helpdesk release contains that commit; the image build fails if a patch no longer
+   applies.
+
+Build the image before opening the PR (`make x86`). A Frappe release can remove a frontend export
+that Helpdesk imports, which only `bench build` catches: neither the typecheck nor PR CI builds it.
