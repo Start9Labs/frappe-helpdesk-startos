@@ -38,8 +38,9 @@ works.
 
 ## Using Frappe Helpdesk
 
-Use the upstream guide for day-to-day Helpdesk. The WhatsApp integration is not available on
-StartOS.
+Everything after sign-in is standard Frappe Helpdesk, so use the upstream documentation for
+day-to-day work. The WhatsApp integration it describes is not available on StartOS. Three things
+are worth doing early.
 
 ### Connect your support email
 
