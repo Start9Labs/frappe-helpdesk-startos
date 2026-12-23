@@ -38,15 +38,15 @@ works.
 
 ## Using Frappe Helpdesk
 
-Everything after sign-in is standard Frappe Helpdesk, and the upstream documentation applies in
-full. Three things are worth doing early.
+Everything after sign-in is standard Frappe Helpdesk, so use the upstream documentation for
+day-to-day work. The WhatsApp integration it describes is not available on StartOS. Three things
+are worth doing early.
 
 ### Connect your support email
 
-This is the feature most people install Helpdesk for: mail sent to your support address becomes
-a ticket, and an agent's reply goes back to the customer as email. Open **Settings** inside
-Helpdesk, then **Email Accounts**, and add your mail provider's details. Helpdesk checks the
-credentials when you save, so a mistake tells you straight away.
+New support emails open tickets unless Helpdesk suspends them. Agent replies go back to customers
+by email. Open **Settings** inside Helpdesk, then **Email Accounts**, and add your mail provider's
+details. Helpdesk checks the credentials when you save.
 
 This is separate from the **Configure Email (SMTP)** action, which only decides how Helpdesk
 _sends_ mail. A mailbox you set up here takes precedence over it for anything sent on a ticket,

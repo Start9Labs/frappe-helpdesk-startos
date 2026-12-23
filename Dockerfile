@@ -1,8 +1,8 @@
-FROM frappe/build:version-16@sha256:4532d5555aaca3bf2278bed13eacb91253321ae710ee15faebf9774b243769eb AS builder
+FROM frappe/build:version-16@sha256:74fb7781b69d0be67441d9228acb8426ab2bae06b0082425cb9acf95253cea78 AS builder
 
 ARG FRAPPE_COMMIT=1e59ebb8121933131de8bea83d58e8e6c80ac43b
 ARG TELEPHONY_COMMIT=ce3eed5283b4145c4d9fd9e79f3fc24aff0a5896
-ARG HELPDESK_COMMIT=937f42f453c59e0ab4267360a50b687f6d5b3f45
+ARG HELPDESK_COMMIT=251c77ee432d943c5bba371a517c7b3c858e8346
 
 USER frappe
 
@@ -15,12 +15,6 @@ RUN set -e; \
       git -C "$src" fetch -q --depth 1 origin "${pin#*=}"; \
       git -C "$src" checkout -q -b pinned FETCH_HEAD; \
     done
-
-# bench clones the `pinned` branch, so a patch reaches the build only once committed to it.
-COPY --chown=frappe:0 patches/helpdesk /opt/frappe/patches/helpdesk
-RUN cd /home/frappe/src/helpdesk \
-  && git apply --index /opt/frappe/patches/helpdesk/*.patch \
-  && git -c user.name=StartOS -c user.email=startos@localhost commit -qm patches
 
 COPY --chown=frappe:0 apps.json /opt/frappe/apps.json
 
@@ -40,7 +34,7 @@ RUN bench init \
   && echo "{}" > sites/common_site_config.json \
   && find apps -mindepth 1 -path "*/.git" | xargs rm -fr
 
-FROM frappe/base:version-16@sha256:31fc5c7c4d8bb175d70594d83e395ea2d549546cf5f07887a53c0e67cf17ec08 AS backend
+FROM frappe/base:version-16@sha256:daa2567da53dac2cc056cfc1b54e971406b52c9f36e96119a985f625ad9f265c AS backend
 
 USER frappe
 
