@@ -7,7 +7,7 @@ export const current = VersionInfo.of({
 
 **Features**
 
-- Automated mail and mail from blocked senders now waits in a **Suspended emails** view, where managers can recover it as a ticket or delete it. Managers can also mark a ticket as spam and block its sender, or manage the list under **Settings → Blocked Senders**.
+- Delivery failure notices, some other automated messages, and mail from blocked senders now go to **Suspended emails**, where managers can recover messages as tickets or delete them. Managers can also mark a ticket as spam and block its sender, or manage the list under **Settings → Blocked Senders**.
 - The reply composer can be popped out into a floating window.
 
 **Fixes**
@@ -19,7 +19,7 @@ export const current = VersionInfo.of({
 **Check after updating**
 
 - Saved replies can now use only the ticket's and the agent's own fields. Edit any that call Frappe functions.
-- The ticket field \`via_customer_portal\` is replaced by \`source\`. Saved views, assignment rules and service level conditions are converted for you; update your own scripts, reports and webhooks that use the old field.
+- The ticket field \`via_customer_portal\` is replaced by \`source\` (\`Portal\` for checked, \`Email\` for unchecked). Helpdesk updates saved views and conditions where it can. Update any custom assignment rules, SLA conditions, scripts, reports, or webhooks that still use the old field. Helpdesk's **Fieldname changed** notice lists customizations it found.
 
 The new WhatsApp integration is not available on StartOS.
 
@@ -32,7 +32,7 @@ Fixes several security flaws: signed-in users could run crafted database queries
 
 **Novedades**
 
-- El correo automático y el de remitentes bloqueados ahora espera en la vista **Suspended emails**, donde los responsables pueden recuperarlo como ticket o eliminarlo. También pueden marcar un ticket como spam y bloquear a su remitente, o gestionar la lista en **Settings → Blocked Senders**.
+- Los avisos de entrega fallida, algunos otros mensajes automáticos y el correo de remitentes bloqueados aparecen ahora en **Suspended emails**, donde los responsables pueden recuperarlos como tickets o eliminarlos. También pueden marcar un ticket como spam y bloquear a su remitente, o gestionar la lista en **Settings → Blocked Senders**.
 - El editor de respuestas puede abrirse en una ventana flotante.
 
 **Correcciones**
@@ -44,7 +44,7 @@ Fixes several security flaws: signed-in users could run crafted database queries
 **Comprueba tras actualizar**
 
 - Las respuestas guardadas ahora solo pueden usar los campos del ticket y del propio agente. Edita las que llamen a funciones de Frappe.
-- El campo \`via_customer_portal\` del ticket se sustituye por \`source\`. Las vistas guardadas, las reglas de asignación y las condiciones de nivel de servicio se convierten automáticamente; actualiza tus propios scripts, informes y webhooks que usen el campo antiguo.
+- El campo \`via_customer_portal\` del ticket se sustituye por \`source\` (\`Portal\` si la casilla estaba marcada y \`Email\` si no). Helpdesk actualiza las vistas guardadas y las condiciones cuando es posible. Actualiza las reglas de asignación, las condiciones de nivel de servicio, los scripts, los informes y los webhooks personalizados que todavía usen el campo antiguo. El aviso **Fieldname changed** de Helpdesk indica las personalizaciones detectadas.
 
 La nueva integración con WhatsApp no está disponible en StartOS.
 
@@ -57,7 +57,7 @@ Corrige varios fallos de seguridad: los usuarios con sesión iniciada podían ej
 
 **Neue Funktionen**
 
-- Automatische E-Mails und E-Mails blockierter Absender landen jetzt in der Ansicht **Suspended emails**, wo Manager sie als Ticket wiederherstellen oder löschen können. Manager können außerdem ein Ticket als Spam markieren und dessen Absender blockieren oder die Liste unter **Settings → Blocked Senders** verwalten.
+- Benachrichtigungen über fehlgeschlagene Zustellungen, bestimmte andere automatische Nachrichten und E-Mails blockierter Absender landen jetzt unter **Suspended emails**. Manager können sie als Tickets wiederherstellen oder löschen. Manager können außerdem ein Ticket als Spam markieren und dessen Absender blockieren oder die Liste unter **Settings → Blocked Senders** verwalten.
 - Der Antworteditor lässt sich in ein schwebendes Fenster auslagern.
 
 **Fehlerbehebungen**
@@ -69,7 +69,7 @@ Corrige varios fallos de seguridad: los usuarios con sesión iniciada podían ej
 **Nach dem Update prüfen**
 
 - Gespeicherte Antworten können jetzt nur noch Felder des Tickets und des Agenten selbst verwenden. Bearbeiten Sie alle, die Frappe-Funktionen aufrufen.
-- Das Ticketfeld \`via_customer_portal\` wird durch \`source\` ersetzt. Gespeicherte Ansichten, Zuweisungsregeln und Service-Level-Bedingungen werden automatisch umgewandelt; passen Sie eigene Skripte, Berichte und Webhooks an, die das alte Feld verwenden.
+- Das Ticketfeld \`via_customer_portal\` wird durch \`source\` ersetzt (\`Portal\` für aktiviert, \`Email\` für deaktiviert). Helpdesk stellt gespeicherte Ansichten und Bedingungen nach Möglichkeit um. Aktualisieren Sie eigene Zuweisungsregeln, Service-Level-Bedingungen, Skripte, Berichte und Webhooks, die noch das alte Feld verwenden. Der Hinweis **Fieldname changed** in Helpdesk listet die erkannten Anpassungen auf.
 
 Die neue WhatsApp-Integration ist unter StartOS nicht verfügbar.
 
@@ -82,7 +82,7 @@ Behebt mehrere Sicherheitslücken: Angemeldete Benutzer konnten über Kennzahlka
 
 **Nowości**
 
-- Wiadomości automatyczne i od zablokowanych nadawców trafiają teraz do widoku **Suspended emails**, gdzie menedżerowie mogą odzyskać je jako zgłoszenie lub usunąć. Menedżerowie mogą też oznaczyć zgłoszenie jako spam i zablokować jego nadawcę albo zarządzać listą w **Settings → Blocked Senders**.
+- Powiadomienia o niedostarczeniu, niektóre inne wiadomości automatyczne i wiadomości od zablokowanych nadawców trafiają teraz do widoku **Suspended emails**, gdzie menedżerowie mogą odzyskać je jako zgłoszenia lub usunąć. Menedżerowie mogą też oznaczyć zgłoszenie jako spam i zablokować jego nadawcę albo zarządzać listą w **Settings → Blocked Senders**.
 - Edytor odpowiedzi można otworzyć w pływającym oknie.
 
 **Poprawki**
@@ -94,7 +94,7 @@ Behebt mehrere Sicherheitslücken: Angemeldete Benutzer konnten über Kennzahlka
 **Sprawdź po aktualizacji**
 
 - Zapisane odpowiedzi mogą teraz używać tylko pól zgłoszenia i samego agenta. Zmień te, które wywołują funkcje Frappe.
-- Pole zgłoszenia \`via_customer_portal\` zostało zastąpione przez \`source\`. Zapisane widoki, reguły przydzielania i warunki poziomu usług są konwertowane automatycznie; zaktualizuj własne skrypty, raporty i webhooki korzystające ze starego pola.
+- Pole zgłoszenia \`via_customer_portal\` zostało zastąpione przez \`source\` (\`Portal\` dla zaznaczonego pola, \`Email\` dla niezaznaczonego). Helpdesk aktualizuje zapisane widoki i warunki tam, gdzie to możliwe. Zaktualizuj własne reguły przydzielania, warunki SLA, skrypty, raporty i webhooki, które nadal odwołują się do starego pola. Komunikat **Fieldname changed** w Helpdesk wskazuje wykryte dostosowania.
 
 Nowa integracja z WhatsApp nie jest dostępna w StartOS.
 
@@ -107,7 +107,7 @@ Naprawia kilka błędów bezpieczeństwa: zalogowani użytkownicy mogli wykonywa
 
 **Nouveautés**
 
-- Les e-mails automatiques et ceux des expéditeurs bloqués attendent désormais dans la vue **Suspended emails**, où les responsables peuvent les récupérer sous forme de ticket ou les supprimer. Ils peuvent aussi marquer un ticket comme spam et bloquer son expéditeur, ou gérer la liste dans **Settings → Blocked Senders**.
+- Les avis d’échec de livraison, certains autres messages automatiques et les e-mails des expéditeurs bloqués apparaissent désormais dans **Suspended emails**, où les responsables peuvent les récupérer sous forme de tickets ou les supprimer. Ils peuvent aussi marquer un ticket comme spam et bloquer son expéditeur, ou gérer la liste dans **Settings → Blocked Senders**.
 - L’éditeur de réponse peut être ouvert dans une fenêtre flottante.
 
 **Corrections**
@@ -119,7 +119,7 @@ Naprawia kilka błędów bezpieczeństwa: zalogowani użytkownicy mogli wykonywa
 **À vérifier après la mise à jour**
 
 - Les réponses enregistrées ne peuvent plus utiliser que les champs du ticket et de l’agent lui-même. Modifiez celles qui appellent des fonctions Frappe.
-- Le champ de ticket \`via_customer_portal\` est remplacé par \`source\`. Les vues enregistrées, les règles d’attribution et les conditions de niveau de service sont converties automatiquement ; mettez à jour vos propres scripts, rapports et webhooks qui utilisent l’ancien champ.
+- Le champ de ticket \`via_customer_portal\` est remplacé par \`source\` (\`Portal\` si la case était cochée, \`Email\` sinon). Helpdesk met à jour les vues enregistrées et les conditions lorsque c’est possible. Mettez à jour les règles d’attribution, conditions de niveau de service, scripts, rapports et webhooks personnalisés qui utilisent encore l’ancien champ. L’avis **Fieldname changed** de Helpdesk indique les personnalisations détectées.
 
 La nouvelle intégration WhatsApp n’est pas disponible sur StartOS.
 
